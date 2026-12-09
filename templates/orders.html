@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Мои заказы{% endblock %}
+{% block content %}
+<h1>Мои заказы</h1>
+{% for o in orders %}
+<section class="card">
+  <h3>Заказ №{{ o.id }} от {{ o.created.strftime('%d.%m.%Y') }}: {{ o.total_cents|money }}</h3>
+  <ul>{% for i in o.items %}<li>{{ i.title }}, {{ i.qty }} × {{ i.price_cents|money }}</li>{% endfor %}</ul>
+</section>
+{% else %}
+<p class="empty">Заказов пока нет. <a href="{{ url_for('index') }}">Выберите что-нибудь в каталоге</a></p>
+{% endfor %}
+{% endblock %}

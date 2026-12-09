@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Корзина{% endblock %}
+{% block content %}
+<h1>Корзина</h1>
+{% if lines %}
+<table>
+  {% for p, q in lines %}
+  <tr>
+    <td><a href="{{ url_for('product', pid=p.id) }}">{{ p.title }}</a><br><span class="muted">{{ p.seller.name }}</span></td>
+    <td>{{ q }} × {{ p.price_cents|money }}</td>
+    <td class="r"><form method="post" action="{{ url_for('cart_remove', pid=p.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">Убрать</button></form></td>
+  </tr>
+  {% endfor %}
+</table>
+<p class="total">Итого: <b>{{ total|money }}</b></p>
+<form method="post" action="{{ url_for('checkout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn">Оформить заказ</button></form>
+{% else %}
+<p class="empty">В корзине пусто. <a href="{{ url_for('index') }}">Перейти в каталог</a></p>
+{% endif %}
+{% endblock %}

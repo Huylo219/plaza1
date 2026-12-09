@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Мои товары{% endblock %}
+{% block content %}
+<div class="row"><h1>Мои товары</h1><a class="btn" href="{{ url_for('product_form') }}">Добавить товар</a></div>
+<p class="muted">Выручка за всё время: <b>{{ revenue|money }}</b></p>
+{% if products %}
+<table>
+  {% for p in products %}
+  <tr>
+    <td><a href="{{ url_for('product', pid=p.id) }}">{{ p.title }}</a></td>
+    <td>{{ p.price_cents|money }}</td><td>{{ p.stock }} шт.</td>
+    <td class="r">
+      <a href="{{ url_for('product_form', pid=p.id) }}">Изменить</a>
+      <form method="post" action="{{ url_for('product_delete', pid=p.id) }}" onsubmit="return confirm('Удалить товар?')"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">Удалить</button></form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p class="empty">Товаров пока нет. Добавьте первый, и он появится в каталоге.</p>{% endif %}
+<h2>Последние продажи</h2>
+{% for i in sales %}<p>{{ i.title }}, {{ i.qty }} × {{ i.price_cents|money }}</p>{% else %}<p class="muted">Продаж пока не было.</p>{% endfor %}
+{% endblock %}

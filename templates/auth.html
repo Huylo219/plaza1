@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Регистрация' if mode == 'register' else 'Вход' }}{% endblock %}
+{% block content %}
+<form class="card narrow" method="post">
+  <h1>{{ 'Создать аккаунт' if mode == 'register' else 'Войти' }}</h1>
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  {% if mode == 'register' %}<label>Имя<input name="name" required maxlength="80"></label>{% endif %}
+  <label>Email<input type="email" name="email" required></label>
+  <label>Пароль{% if mode == 'register' %} (от 8 символов){% endif %}<input type="password" name="password" required></label>
+  {% if mode == 'register' %}<label class="check"><input type="checkbox" name="is_seller"> Хочу продавать товары</label>{% endif %}
+  <button class="btn">{{ 'Зарегистрироваться' if mode == 'register' else 'Войти' }}</button>
+  <p class="muted">{% if mode == 'register' %}Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a>{% else %}Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a>{% endif %}</p>
+</form>
+{% endblock %}

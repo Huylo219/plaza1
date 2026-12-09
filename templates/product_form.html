@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Изменить товар' if p else 'Новый товар' }}{% endblock %}
+{% block content %}
+<form class="card narrow" method="post">
+  <h1>{{ 'Изменить товар' if p else 'Новый товар' }}</h1>
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Название<input name="title" required maxlength="120" value="{{ request.form.title or (p.title if p) or '' }}"></label>
+  <label>Описание<textarea name="description" rows="4">{{ request.form.description or (p.description if p) or '' }}</textarea></label>
+  <label>Цена, ₽<input name="price" required inputmode="decimal" value="{{ request.form.price or ((p.price_cents / 100)|round(2) if p) or '' }}"></label>
+  <label>Количество<input name="stock" type="number" min="0" required value="{{ request.form.stock or (p.stock if p) or 1 }}"></label>
+  <label>Ссылка на фото (https://, необязательно)<input name="image" type="url" value="{{ request.form.image or (p.image if p and p.image and p.image.startswith('https')) or '' }}"></label>
+  <label>Категория
+    <select name="category">{% for c in categories %}<option {{ 'selected' if c == (request.form.category or (p.category if p)) }}>{{ c }}</option>{% endfor %}</select>
+  </label>
+  <button class="btn">Сохранить товар</button>
+</form>
+{% endblock %}

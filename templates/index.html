@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+  <p class="pill">Новая электроника и вещи от продавцов</p>
+  <h1>Техника и вещи, которые стоит иметь</h1>
+  <form class="search" method="get">
+    <input name="q" value="{{ q }}" placeholder="Что ищете? Например, кружка" aria-label="Поиск">
+    {% if cat %}<input type="hidden" name="cat" value="{{ cat }}">{% endif %}
+    <button class="btn">Найти</button>
+  </form>
+  <div class="chips">
+    <a href="{{ url_for('index', q=q) }}" class="{{ '' if cat else 'on' }}">Все</a>
+    {% for c in categories %}<a href="{{ url_for('index', cat=c, q=q) }}" class="{{ 'on' if c == cat }}">{{ c }}</a>{% endfor %}
+  </div>
+</section>
+{% if pag.items %}
+<div class="grid">
+  {% for p in pag.items %}
+  <a class="tile" style="--i: {{ loop.index0 }}" href="{{ url_for('product', pid=p.id) }}">
+    <div class="ph" style="--h: {{ (p.id * 47) % 360 }}">{% if p.image %}<img src="{{ p.image }}" alt="{{ p.title }}" loading="lazy">{% else %}{{ p.title[0] }}{% endif %}{% if p.stock <= 3 %}<span class="badge">Осталось {{ p.stock }}</span>{% endif %}<span class="cat">{{ p.category }}</span></div>
+    <h3>{{ p.title }}</h3>
+    <p class="price">{{ p.price_cents|money }}</p>
+    <p class="muted">{{ p.seller.name }}</p>
+  </a>
+  {% endfor %}
+</div>
+<div class="pager">
+  {% if pag.has_prev %}<a href="{{ url_for('index', q=q, cat=cat, page=pag.prev_num) }}">Назад</a>{% endif %}
+  {% if pag.has_next %}<a href="{{ url_for('index', q=q, cat=cat, page=pag.next_num) }}">Дальше</a>{% endif %}
+</div>
+{% else %}
+<p class="empty">Ничего не нашли. Попробуйте другое слово или <a href="{{ url_for('index') }}">сбросьте фильтры</a>.</p>
+{% endif %}
+{% endblock %}
